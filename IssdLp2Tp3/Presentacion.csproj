@@ -46,6 +46,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="PDetallePedidos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PDetallePedidos.Designer.cs">
+      <DependentUpon>PDetallePedidos.cs</DependentUpon>
+    </Compile>
     <Compile Include="PMenu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -71,6 +77,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>_TP2_LP1_202402DataSet.xsd</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="PDetallePedidos.resx">
+      <DependentUpon>PDetallePedidos.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="PMenu.resx">
       <DependentUpon>PMenu.cs</DependentUpon>
     </EmbeddedResource>
@@ -89,6 +98,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <None Include="Properties\DataSources\Modelos.DetallePedidos.datasource" />
     <None Include="Properties\DataSources\Modelos.Pedidos.datasource" />
     <None Include="Properties\DataSources\Modelos.Plato.datasource" />
     <None Include="Properties\Settings.settings">

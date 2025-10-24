@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="NDetallePedidos.cs" />
     <Compile Include="NPedidos.cs" />
     <Compile Include="NPlato.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -94,5 +94,11 @@ namespace IssdLp2Tp3
                 dateTimePicker1.Text = pedidoSeleccionado.Fecha.ToString();
             }
         }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            PDetallePedidos pDetallePedidos = new PDetallePedidos(pedidoSeleccionado);
+            pDetallePedidos.Show();
+        }
     }
 }
