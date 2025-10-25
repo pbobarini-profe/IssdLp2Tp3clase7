@@ -33,7 +33,10 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
-            this.tbDescripcion = new System.Windows.Forms.TextBox();
+            this.tbCantidad = new System.Windows.Forms.TextBox();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.platoBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.tbMonto = new System.Windows.Forms.TextBox();
             this.flowLayoutPanel3 = new System.Windows.Forms.FlowLayoutPanel();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
@@ -43,23 +46,19 @@
             this.tbMax = new System.Windows.Forms.TextBox();
             this.button4 = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.platoBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.detallePedidosBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pedidosDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.platoDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dtoDetallePedidosBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.cantidadDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.montoDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.nombrePlatoDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.precioUnitarioDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.subtotalDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.flowLayoutPanel1.SuspendLayout();
             this.flowLayoutPanel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.platoBindingSource)).BeginInit();
             this.flowLayoutPanel3.SuspendLayout();
             this.flowLayoutPanel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.platoBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.detallePedidosBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtoDetallePedidosBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -77,7 +76,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.95337F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 87.04663F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 134F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(670, 395);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(680, 395);
             this.tableLayoutPanel1.TabIndex = 2;
             // 
             // dataGridView1
@@ -89,17 +88,16 @@
             this.dataGridView1.AutoGenerateColumns = false;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.idDataGridViewTextBoxColumn,
-            this.pedidosDataGridViewTextBoxColumn,
-            this.platoDataGridViewTextBoxColumn,
             this.cantidadDataGridViewTextBoxColumn,
-            this.montoDataGridViewTextBoxColumn});
-            this.dataGridView1.DataSource = this.detallePedidosBindingSource;
+            this.nombrePlatoDataGridViewTextBoxColumn,
+            this.precioUnitarioDataGridViewTextBoxColumn,
+            this.subtotalDataGridViewTextBoxColumn});
+            this.dataGridView1.DataSource = this.dtoDetallePedidosBindingSource;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(3, 36);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.ReadOnly = true;
-            this.dataGridView1.Size = new System.Drawing.Size(664, 221);
+            this.dataGridView1.Size = new System.Drawing.Size(674, 221);
             this.dataGridView1.TabIndex = 0;
             // 
             // flowLayoutPanel1
@@ -110,26 +108,50 @@
             this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(3, 263);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(664, 129);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(674, 129);
             this.flowLayoutPanel1.TabIndex = 1;
             // 
             // flowLayoutPanel2
             // 
-            this.flowLayoutPanel2.Controls.Add(this.tbDescripcion);
+            this.flowLayoutPanel2.Controls.Add(this.tbCantidad);
             this.flowLayoutPanel2.Controls.Add(this.comboBox1);
-            this.flowLayoutPanel2.Controls.Add(this.textBox1);
+            this.flowLayoutPanel2.Controls.Add(this.tbMonto);
             this.flowLayoutPanel2.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel2.Location = new System.Drawing.Point(3, 3);
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
-            this.flowLayoutPanel2.Size = new System.Drawing.Size(782, 82);
+            this.flowLayoutPanel2.Size = new System.Drawing.Size(664, 82);
             this.flowLayoutPanel2.TabIndex = 0;
             // 
-            // tbDescripcion
+            // tbCantidad
             // 
-            this.tbDescripcion.Location = new System.Drawing.Point(3, 3);
-            this.tbDescripcion.Name = "tbDescripcion";
-            this.tbDescripcion.Size = new System.Drawing.Size(100, 20);
-            this.tbDescripcion.TabIndex = 0;
+            this.tbCantidad.Location = new System.Drawing.Point(3, 3);
+            this.tbCantidad.Name = "tbCantidad";
+            this.tbCantidad.Size = new System.Drawing.Size(100, 20);
+            this.tbCantidad.TabIndex = 0;
+            this.tbCantidad.TextChanged += new System.EventHandler(this.tbCantidad_TextChanged);
+            // 
+            // comboBox1
+            // 
+            this.comboBox1.DataSource = this.platoBindingSource;
+            this.comboBox1.DisplayMember = "Descripcion";
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Location = new System.Drawing.Point(3, 29);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(121, 21);
+            this.comboBox1.TabIndex = 1;
+            this.comboBox1.ValueMember = "Id";
+            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+            // 
+            // platoBindingSource
+            // 
+            this.platoBindingSource.DataSource = typeof(Modelos.Plato);
+            // 
+            // tbMonto
+            // 
+            this.tbMonto.Location = new System.Drawing.Point(3, 56);
+            this.tbMonto.Name = "tbMonto";
+            this.tbMonto.Size = new System.Drawing.Size(100, 20);
+            this.tbMonto.TabIndex = 2;
             // 
             // flowLayoutPanel3
             // 
@@ -178,7 +200,7 @@
             this.flowLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel4.Location = new System.Drawing.Point(3, 3);
             this.flowLayoutPanel4.Name = "flowLayoutPanel4";
-            this.flowLayoutPanel4.Size = new System.Drawing.Size(664, 27);
+            this.flowLayoutPanel4.Size = new System.Drawing.Size(674, 27);
             this.flowLayoutPanel4.TabIndex = 2;
             // 
             // tbMin
@@ -213,52 +235,9 @@
             this.button5.Text = "Desfiltrar";
             this.button5.UseVisualStyleBackColor = true;
             // 
-            // comboBox1
+            // dtoDetallePedidosBindingSource
             // 
-            this.comboBox1.DataSource = this.platoBindingSource;
-            this.comboBox1.DisplayMember = "Descripcion";
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(3, 29);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(121, 21);
-            this.comboBox1.TabIndex = 1;
-            this.comboBox1.ValueMember = "Id";
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(3, 56);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(100, 20);
-            this.textBox1.TabIndex = 2;
-            // 
-            // platoBindingSource
-            // 
-            this.platoBindingSource.DataSource = typeof(Modelos.Plato);
-            // 
-            // detallePedidosBindingSource
-            // 
-            this.detallePedidosBindingSource.DataSource = typeof(Modelos.DetallePedidos);
-            // 
-            // idDataGridViewTextBoxColumn
-            // 
-            this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn.HeaderText = "Id";
-            this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
-            this.idDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // pedidosDataGridViewTextBoxColumn
-            // 
-            this.pedidosDataGridViewTextBoxColumn.DataPropertyName = "Pedidos";
-            this.pedidosDataGridViewTextBoxColumn.HeaderText = "Pedidos";
-            this.pedidosDataGridViewTextBoxColumn.Name = "pedidosDataGridViewTextBoxColumn";
-            this.pedidosDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // platoDataGridViewTextBoxColumn
-            // 
-            this.platoDataGridViewTextBoxColumn.DataPropertyName = "Plato";
-            this.platoDataGridViewTextBoxColumn.HeaderText = "Plato";
-            this.platoDataGridViewTextBoxColumn.Name = "platoDataGridViewTextBoxColumn";
-            this.platoDataGridViewTextBoxColumn.ReadOnly = true;
+            this.dtoDetallePedidosBindingSource.DataSource = typeof(Modelos.DtoDetallePedidos);
             // 
             // cantidadDataGridViewTextBoxColumn
             // 
@@ -267,18 +246,32 @@
             this.cantidadDataGridViewTextBoxColumn.Name = "cantidadDataGridViewTextBoxColumn";
             this.cantidadDataGridViewTextBoxColumn.ReadOnly = true;
             // 
-            // montoDataGridViewTextBoxColumn
+            // nombrePlatoDataGridViewTextBoxColumn
             // 
-            this.montoDataGridViewTextBoxColumn.DataPropertyName = "Monto";
-            this.montoDataGridViewTextBoxColumn.HeaderText = "Monto";
-            this.montoDataGridViewTextBoxColumn.Name = "montoDataGridViewTextBoxColumn";
-            this.montoDataGridViewTextBoxColumn.ReadOnly = true;
+            this.nombrePlatoDataGridViewTextBoxColumn.DataPropertyName = "NombrePlato";
+            this.nombrePlatoDataGridViewTextBoxColumn.HeaderText = "NombrePlato";
+            this.nombrePlatoDataGridViewTextBoxColumn.Name = "nombrePlatoDataGridViewTextBoxColumn";
+            this.nombrePlatoDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // precioUnitarioDataGridViewTextBoxColumn
+            // 
+            this.precioUnitarioDataGridViewTextBoxColumn.DataPropertyName = "PrecioUnitario";
+            this.precioUnitarioDataGridViewTextBoxColumn.HeaderText = "PrecioUnitario";
+            this.precioUnitarioDataGridViewTextBoxColumn.Name = "precioUnitarioDataGridViewTextBoxColumn";
+            this.precioUnitarioDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // subtotalDataGridViewTextBoxColumn
+            // 
+            this.subtotalDataGridViewTextBoxColumn.DataPropertyName = "Subtotal";
+            this.subtotalDataGridViewTextBoxColumn.HeaderText = "Subtotal";
+            this.subtotalDataGridViewTextBoxColumn.Name = "subtotalDataGridViewTextBoxColumn";
+            this.subtotalDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // PDetallePedidos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(670, 395);
+            this.ClientSize = new System.Drawing.Size(680, 395);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "PDetallePedidos";
             this.Text = "PDetallePedidos";
@@ -288,11 +281,11 @@
             this.flowLayoutPanel1.ResumeLayout(false);
             this.flowLayoutPanel2.ResumeLayout(false);
             this.flowLayoutPanel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.platoBindingSource)).EndInit();
             this.flowLayoutPanel3.ResumeLayout(false);
             this.flowLayoutPanel4.ResumeLayout(false);
             this.flowLayoutPanel4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.platoBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.detallePedidosBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtoDetallePedidosBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -303,7 +296,7 @@
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel2;
-        private System.Windows.Forms.TextBox tbDescripcion;
+        private System.Windows.Forms.TextBox tbCantidad;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel3;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
@@ -314,13 +307,12 @@
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn pedidosDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn platoDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cantidadDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn montoDataGridViewTextBoxColumn;
-        private System.Windows.Forms.BindingSource detallePedidosBindingSource;
+        private System.Windows.Forms.TextBox tbMonto;
         private System.Windows.Forms.BindingSource platoBindingSource;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cantidadDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn nombrePlatoDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn precioUnitarioDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn subtotalDataGridViewTextBoxColumn;
+        private System.Windows.Forms.BindingSource dtoDetallePedidosBindingSource;
     }
 }

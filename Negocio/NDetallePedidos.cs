@@ -65,5 +65,29 @@ namespace Negocio
                 throw e;
             }
         }
+        public static List<DtoDetallePedidos> GetDto(Pedidos p)
+        {
+            try
+            {
+                List<DetallePedidos> detalle = DDetallePedidos.GetById(p);
+                List<DtoDetallePedidos> lista = new List<DtoDetallePedidos>();
+                foreach (var item in DDetallePedidos.GetById(p))
+                {
+                    DtoDetallePedidos dto = new DtoDetallePedidos
+                    {
+                        Cantidad = item.Cantidad,
+                        Subtotal = item.Monto,
+                        NombrePlato = item.Plato.Descripcion,
+                        PrecioUnitario = item.Plato.Precio
+                    };
+                    lista.Add(dto);
+                }
+                return lista;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
     }
 }

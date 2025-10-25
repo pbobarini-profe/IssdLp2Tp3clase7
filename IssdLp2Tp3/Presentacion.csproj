@@ -99,6 +99,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <None Include="Properties\DataSources\Modelos.DetallePedidos.datasource" />
+    <None Include="Properties\DataSources\Modelos.DtoDetallePedidos.datasource" />
     <None Include="Properties\DataSources\Modelos.Pedidos.datasource" />
     <None Include="Properties\DataSources\Modelos.Plato.datasource" />
     <None Include="Properties\Settings.settings">

@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DetallePedidos.cs" />
+    <Compile Include="DtoDetallePedidos.cs" />
     <Compile Include="Pedidos.cs" />
     <Compile Include="Plato.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
