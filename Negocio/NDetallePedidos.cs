@@ -21,28 +21,28 @@ namespace Negocio
                 throw e;
             }
         }
-        //public static void Update(Pedidos p)
-        //{
-        //    try
-        //    {
-        //        DPedidos.Update(p);
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        throw e;
-        //    }
-        //}
-        //public static void Delete(Guid id)
-        //{
-        //    try
-        //    {
-        //        DPedidos.Delete(id);
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        throw e;
-        //    }
-        //}
+        public static void Update(DetallePedidos p)
+        {
+            try
+            {
+                DDetallePedidos.Update(p);
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+        public static void Delete(Guid id)
+        {
+            try
+            {
+                DDetallePedidos.Delete(id);
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
         public static List<DetallePedidos> Get()
         {
             try
@@ -75,6 +75,7 @@ namespace Negocio
                 {
                     DtoDetallePedidos dto = new DtoDetallePedidos
                     {
+                        Id = item.Id,
                         Cantidad = item.Cantidad,
                         Subtotal = item.Monto,
                         NombrePlato = item.Plato.Descripcion,

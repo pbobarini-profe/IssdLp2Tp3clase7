@@ -100,5 +100,11 @@ namespace IssdLp2Tp3
             PDetallePedidos pDetallePedidos = new PDetallePedidos(pedidoSeleccionado);
             pDetallePedidos.Show();
         }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            PPedidoReporte pPedidoReporte = new PPedidoReporte(pedidoSeleccionado);
+            pPedidoReporte.Show();
+        }
     }
 }

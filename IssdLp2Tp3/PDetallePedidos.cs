@@ -17,6 +17,7 @@ namespace IssdLp2Tp3
         public Pedidos pedido;
         public List<DetallePedidos> detalles = new List<DetallePedidos>();
         public List<DtoDetallePedidos> dtoDetalles = new List<DtoDetallePedidos>();
+        public Guid id;
         public PDetallePedidos(Pedidos pedidoSeleccionado)
         {
             InitializeComponent();
@@ -51,7 +52,8 @@ namespace IssdLp2Tp3
                     };
                     NDetallePedidos.Create(dp);
                     detalles.Add(dp);
-
+                    dtoDetallePedidosBindingSource.DataSource = null;
+                    dtoDetallePedidosBindingSource.DataSource = NDetallePedidos.GetDto(pedido);
                     MessageBox.Show("Registro agregado", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
@@ -84,6 +86,42 @@ namespace IssdLp2Tp3
                 tbMonto.Text = (plato.Precio * cantidad).ToString();
 
             }
+        }
+
+        private void dataGridView1_SelectionChanged(object sender, EventArgs e)
+        {
+            DtoDetallePedidos dto = (DtoDetallePedidos)dtoDetallePedidosBindingSource.Current;
+            if (dto != null)
+            {
+                tbCantidad.Text = dto.Cantidad.ToString();
+                tbMonto.Text = dto.Subtotal.ToString();
+                comboBox1.SelectedIndex = comboBox1.FindStringExact(dto.NombrePlato);
+                id = dto.Id;
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            NDetallePedidos.Delete(id);
+            MessageBox.Show("Registro eliminado", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            dtoDetallePedidosBindingSource.DataSource = null;
+            dtoDetallePedidosBindingSource.DataSource = NDetallePedidos.GetDto(pedido);
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            DetallePedidos dp = new DetallePedidos
+            {
+                Id = id,
+                Pedidos = pedido,
+                Plato = (Plato)comboBox1.SelectedItem,
+                Cantidad = int.Parse(tbCantidad.Text),
+                Monto = decimal.Parse(tbMonto.Text.Replace(",", "."), System.Globalization.CultureInfo.InvariantCulture)
+            };
+            NDetallePedidos.Update(dp);
+            dtoDetallePedidosBindingSource.DataSource = null;
+            dtoDetallePedidosBindingSource.DataSource = NDetallePedidos.GetDto(pedido);
+            MessageBox.Show("Registro modificado", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

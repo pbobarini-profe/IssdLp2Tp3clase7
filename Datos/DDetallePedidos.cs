@@ -89,6 +89,42 @@ namespace Datos
             }
             return lista;
         }
+        public static void Delete(Guid id)
+        {
+            string sql = $@"DELETE FROM DetallePedidos where id = '{id}'";
+            using (SqlConnection cn = Db.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, cn))
+                {
+                    cn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+        public static void Update(DetallePedidos p)
+        {
+            string sql = @"
+                    UPDATE DetallePedidos
+                    SET PedidoId = @PedidoId,
+                        PlatoId = @PlatoId,
+                        Cantidad = @Cantidad,
+                        Monto = @Monto
+                    WHERE Id = @Id
+                ";
+            using (SqlConnection cn = Db.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, cn))
+                {
+                    cmd.Parameters.Add("@Id", System.Data.SqlDbType.UniqueIdentifier).Value = p.Id;
+                    cmd.Parameters.Add("@PedidoId", System.Data.SqlDbType.UniqueIdentifier).Value = p.Pedidos.Id;
+                    cmd.Parameters.Add("@PlatoId", System.Data.SqlDbType.UniqueIdentifier).Value = p.Plato.Id;
+                    cmd.Parameters.Add("@Cantidad", System.Data.SqlDbType.Int).Value = p.Cantidad;
+                    cmd.Parameters.Add("@Monto", System.Data.SqlDbType.Decimal).Value = p.Monto;
+                    cn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
         public static void Create(DetallePedidos p)
         {
             //definimo instruccion SQL
